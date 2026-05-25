@@ -50,9 +50,6 @@ class SDSSMuNu(ac.BaseCoordinateFrame):
                                 unit=u.deg)
     # phi = ac.QuantityFrameAttribute(default=None, unit=u.deg)
 
-    @property
-    def incl(self):
-        return ac.Angle(stripe_to_incl(self.stripe), unit=u.deg)
 
 
 def current_mjd():
@@ -75,36 +72,7 @@ def munu_to_radec(munu, icrs_frame):
     :class:`~astropy.coordinates.ICRS`
         Equatorial coordinates (RA, Dec).
     """
-    # from pydlutils.coord import stripe_to_eta
-    # from pydlutils.goddard.misc import cirrange
-    # if 'stripe' in kwargs:
-    #     node = 95.0
-    #     incl = stripe_to_incl(kwargs['stripe'])
-    # elif 'node' in kwargs and 'incl' in kwargs:
-    #     node = kwargs['node']
-    #     incl = kwargs['incl']
-    # else:
-    #     raise ValueError('Must specify either STRIPE or NODE,INCL!')
-    # if mu.size != nu.size:
-    #     raise ValueError('Number of elements in MU and NU must agree!')
-    sinnu = np.sin(munu.nu.to(u.radian).value)
-    cosnu = np.cos(munu.nu.to(u.radian).value)
-    sini = np.sin(munu.incl.to(u.radian).value)
-    cosi = np.cos(munu.incl.to(u.radian).value)
-    sinmu = np.sin((munu.mu - munu.node).to(u.radian).value)
-    cosmu = np.cos((munu.mu - munu.node).to(u.radian).value)
-    xx = cosmu * cosnu
-    yy = sinmu * cosnu * cosi - sinnu * sini
-    zz = sinmu * cosnu * sini + sinnu * cosi
-    ra = ac.Angle(np.arctan2(yy, xx), unit=u.radian) + munu.node
-    dec = ac.Angle(np.arcsin(zz), unit=u.radian)
-    # if 'phi' in kwargs:
-    #     phi = np.rad2deg(np.arctan2(cosmu * sini,
-    #         (-sinmu * sinnu * sini + cosnu * cosi)*cosnu))
-    #     return (ra, dec, phi)
-    # else:
-    #     return (ra, dec)
-    return ac.ICRS(ra=ra, dec=dec).transform_to(icrs_frame)
+    pass
 
 
 @ac.frame_transform_graph.transform(ac.FunctionTransform, ac.ICRS, SDSSMuNu)
@@ -121,43 +89,7 @@ def radec_to_munu(icrs_frame, munu):
     :class:`~pydl.pydlutils.coord.SDSSMuNu`
         SDSS great circle coordinates (mu, nu).
     """
-    # from pydlutils.coord import stripe_to_eta
-    # from pydlutils.goddard.misc import cirrange
-    # if 'stripe' in kwargs:
-    #     node = 95.0
-    #     incl = stripe_to_incl(kwargs['stripe'])
-    # elif 'node' in kwargs and 'incl' in kwargs:
-    #     node = kwargs['node']
-    #     incl = kwargs['incl']
-    # else:
-    #     raise ValueError('Must specify either STRIPE or NODE,INCL!')
-    # if ra.size != dec.size:
-    #     raise ValueError('Number of elements in RA and DEC must agree!')
-    sinra = np.sin((icrs_frame.ra - munu.node).to(u.radian).value)
-    cosra = np.cos((icrs_frame.ra - munu.node).to(u.radian).value)
-    sindec = np.sin(icrs_frame.dec.to(u.radian).value)
-    cosdec = np.cos(icrs_frame.dec.to(u.radian).value)
-    sini = np.sin(munu.incl.to(u.radian).value)
-    cosi = np.cos(munu.incl.to(u.radian).value)
-    x1 = cosdec * cosra
-    y1 = cosdec * sinra
-    z1 = sindec
-    x2 = x1
-    y2 = y1 * cosi + z1 * sini
-    z2 = -y1 * sini + z1 * cosi
-    mu = ac.Angle(np.arctan2(y2, x2), unit=u.radian) + munu.node
-    nu = ac.Angle(np.arcsin(z2), unit=u.radian)
-    # if 'phi' in kwargs:
-    #     sinnu = np.sin(np.deg2rad(nu))
-    #     cosnu = np.cos(np.deg2rad(nu))
-    #     sinmu = np.sin(np.deg2rad(mu-node))
-    #     cosmu = np.cos(np.deg2rad(mu-node))
-    #     phi = np.rad2deg(np.arctan2(cosmu * sini,
-    #         (-sinmu * sinnu * sini + cosnu * cosi)*cosnu))
-    #     return (ra, dec, phi)
-    # else:
-    #     return (ra, dec)
-    return SDSSMuNu(mu=mu, nu=nu, stripe=munu.stripe)
+    pass
 
 
 def stripe_to_eta(stripe):

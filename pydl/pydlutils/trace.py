@@ -410,25 +410,25 @@ class TraceSet(object):
     def has_jump(self):
         """``True`` if jump conditions are set.
         """
-        return self.xjumplo is not None
+        pass
 
     @property
     def xRange(self):
         """Range of x values.
         """
-        return self.xmax - self.xmin
+        pass
 
     @property
     def nx(self):
         """Number of x values.
         """
-        return int(self.xRange + 1)
+        pass
 
     @property
     def xmid(self):
         """Midpoint of x values.
         """
-        return 0.5 * (self.xmin + self.xmax)
+        pass
 
     def xnorm(self, xinput, jump):
         """Convert input x coordinates to normalized coordinates suitable

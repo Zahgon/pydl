@@ -150,8 +150,7 @@ def get_juldate(seconds=None):
 def get_juldate_main():  # pragma: no cover
     """Entry point for the get_juldate command-line script.
     """
-    print(get_juldate())
-    return 0
+    pass
 
 
 def vactoair(vacuum):

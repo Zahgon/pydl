@@ -168,22 +168,20 @@ class ManglePolygon(object):
     def ncaps(self):
         """Number of caps in the polygon.
         """
-        return self._ncaps
+        pass
 
     @property
     def x(self):
         """The orientation of each cap in the polygon.  The direction is
         specified by a unit 3-vector.
         """
-        return self._x
+        pass
 
     @property
     def str(self):
         """Solid angle of this polygon (steradians).
         """
-        if self._str is None:
-            self._str = self.garea()
-        return self._str
+        pass
 
     def cmminf(self):
         """The index of the smallest cap in the polygon, accounting for
@@ -194,20 +192,7 @@ class ManglePolygon(object):
         :class:`int`
             Integer index of the smallest cap.
         """
-        if self.ncaps == 0:
-            return None
-        cmmin = 2.0
-        kmin = -1
-        for k in range(self.ncaps):
-            if is_cap_used(self.use_caps, k):
-                if self.cm[k] >= 0:
-                    cmk = self.cm[k]
-                else:
-                    cmk = 2.0 + self.cm[k]
-                if cmk < cmmin:
-                    cmmin = cmk
-                    kmin = k
-        return kmin
+        pass
 
     def garea(self):
         r"""Compute the area of a polygon.
@@ -232,46 +217,7 @@ class ManglePolygon(object):
         .. [1] `Hamilton, A. J. S.; Tegmark, Max, 2004 MNRAS 349, 115
            <https://ui.adsabs.harvard.edu/abs/2004MNRAS.349..115H/abstract>`_.
         """
-        smallest_cap = self.cmminf()
-        if smallest_cap is None:
-            return 4.0 * np.pi
-        cmmin = self.cm[smallest_cap]
-        used_caps = list()
-        for k in range(self.ncaps):
-            if is_cap_used(self.use_caps, k):
-                used_caps.append(k)
-        nused_caps = len(used_caps)
-        if nused_caps == 0:
-            return 0.0
-        if nused_caps >= 2 and cmmin > 1.0:
-            npl = nused_caps + 1
-        else:
-            npl = nused_caps
-        if npl == nused_caps:
-            if nused_caps == 1:
-                #
-                # Short-circuit this case.
-                #
-                if cmmin < 0:
-                    return 2.0*np.pi*(2.0+cmmin)
-                else:
-                    return 2.0*np.pi*cmmin
-            else:
-                #
-                # Two or more caps, at least one has area < 2.0*pi.
-                #
-                return self._garea_helper()
-        else:
-            #
-            # More than two caps, and all have area > 2.0*pi.
-            # This section still needs to account for use_caps.
-            #
-            dpoly = self.polyn(self, smallest_cap)
-            dpoly.cm[nused_caps] = cmmin / 2.0
-            area1 = dpoly._garea_helper()
-            dpoly.cm[nused_caps] = -1.0 * dpoly.cm[nused_caps]
-            area2 = dpoly._garea_helper()
-            return area1 + area2
+        pass
 
     def _garea_helper(self):
         """Reproduces the Fortran routine garea in Mangle.
@@ -283,12 +229,7 @@ class ManglePolygon(object):
         :class:`float`
             Area of polygon in steradians.
         """
-        if self.gzeroar():
-            return 0.0
-        warnings.warn(("The ManglePolygon.garea() method is incomplete " +
-                       "and is returning a dummy value."),
-                      PydlutilsUserWarning)
-        return 1.0
+        pass
 
     def gzeroar(self):
         """If at least one cap has zero area, then the whole polygon
@@ -299,12 +240,7 @@ class ManglePolygon(object):
         :class:`bool`
             ``True`` if the area is zero.
         """
-        if self.ncaps == 0:
-            #
-            # Catch the case of an "allsky" polygon.
-            #
-            return False
-        return (self.cm == 0.0).any() or (self.cm <= -2.0).any()
+        pass
 
     def copy(self):
         """Return an exact copy of the polygon.
@@ -332,19 +268,7 @@ class ManglePolygon(object):
         :class:`ManglePolygon`
             A new polygon object.
         """
-        ncaps = self.ncaps + cm.size
-        newdata = dict()
-        newdata['weight'] = self.weight
-        newdata['pixel'] = self.pixel
-        newdata['id'] = self.id
-        newdata['use_caps'] = self.use_caps
-        newdata['x'] = np.zeros((ncaps, 3), dtype=self.x.dtype)
-        newdata['cm'] = np.zeros((ncaps,), dtype=self.cm.dtype)
-        newdata['x'][0:self.ncaps, :] = self.x.copy()
-        newdata['cm'][0:self.ncaps] = self.cm.copy()
-        newdata['x'][self.ncaps:, :] = x.copy()
-        newdata['cm'][self.ncaps:] = cm.copy()
-        return ManglePolygon(**newdata)
+        pass
 
     def polyn(self, other, n, complement=False):
         """Intersection of a polygon with the `n` th cap of another polygon.
@@ -364,12 +288,7 @@ class ManglePolygon(object):
         :class:`~pydl.pydlutils.mangle.ManglePolygon`
             A polygon containing the intersected caps.
         """
-        x = other.x[n, :]
-        sign = 1.0
-        if complement:
-            sign = -1.0
-        cm = sign * other.cm[n]
-        return self.add_caps(x, cm)
+        pass
 
 
 class FITS_polygon(fits.FITS_rec):
@@ -426,18 +345,7 @@ def angles_to_x(points, latitude=False):
     :class:`~numpy.ndarray`
         The corresponding Cartesian vectors.
     """
-    npoints, ncol = points.shape
-    x = np.zeros((npoints, 3), dtype=points.dtype)
-    phi = np.radians(points[:, 0])
-    if latitude:
-        theta = np.radians(90.0 - points[:, 1])
-    else:
-        theta = np.radians(points[:, 1])
-    st = np.sin(theta)
-    x[:, 0] = np.cos(phi) * st
-    x[:, 1] = np.sin(phi) * st
-    x[:, 2] = np.cos(theta)
-    return x
+    pass
 
 
 def cap_distance(x, cm, points):
@@ -461,18 +369,7 @@ def cap_distance(x, cm, points):
         The distance(s) to the point(s) in degrees.  If the distance is
         negative, the point is outside the cap.
     """
-    npoints, ncol = points.shape
-    if ncol == 2:
-        xyz = angles_to_x(points, latitude=True)
-    elif ncol == 3:
-        xyz = points
-    else:
-        raise ValueError("Inappropriate shape for point!")
-    dotprod = np.dot(xyz, x)
-    cdist = np.degrees(np.arccos(1.0 - np.abs(cm)) - np.arccos(dotprod))
-    if cm < 0:
-        cdist *= -1.0
-    return cdist
+    pass
 
 
 def circle_cap(radius, points):
@@ -492,23 +389,7 @@ def circle_cap(radius, points):
     :class:`tuple`
         A tuple containing ``X`` and ``CM`` values for the cap.
     """
-    npoints, ncol = points.shape
-    if ncol == 2:
-        x = angles_to_x(points, latitude=True)
-    elif ncol == 3:
-        x = points.copy()
-    else:
-        raise ValueError("Inappropriate shape for point!")
-    if isinstance(radius, float):
-        radius = np.zeros((npoints,), dtype=points.dtype) + radius
-    elif radius.shape == ():
-        radius = np.zeros((npoints,), dtype=points.dtype) + radius
-    elif radius.size == npoints:
-        pass
-    else:
-        raise ValueError("radius does not appear to be the correct shape.")
-    cm = 1.0 - np.cos(np.radians(radius))
-    return (x, cm)
+    pass
 
 
 def is_cap_used(use_caps, i):
@@ -526,7 +407,7 @@ def is_cap_used(use_caps, i):
     :class:`bool`
         ``True`` if a cap is used.
     """
-    return (use_caps & 1 << i) != 0
+    pass
 
 
 def is_in_cap(x, cm, points):
@@ -548,7 +429,7 @@ def is_in_cap(x, cm, points):
     :class:`~numpy.ndarray`
         A boolean vector giving the result for each point.
     """
-    return cap_distance(x, cm, points) >= 0.0
+    pass
 
 
 def is_in_polygon(polygon, points, ncaps=0):
@@ -570,23 +451,7 @@ def is_in_polygon(polygon, points, ncaps=0):
     :class:`~numpy.ndarray`
         A boolean vector giving the result for each point.
     """
-    npoints, ncol = points.shape
-    p = dict()
-    pmap = {'ncaps': 'NCAPS', 'use_caps': 'USE_CAPS',
-            'x': 'XCAPS', 'cm': 'CMCAPS'}
-    for key in pmap:
-        try:
-            p[key] = getattr(polygon, key)
-        except AttributeError:
-            p[key] = polygon[pmap[key]]
-    usencaps = p['ncaps']
-    if ncaps > 0:
-        usencaps = min(ncaps, p['ncaps'])
-    in_polygon = np.ones((npoints,), dtype=bool)
-    for icap in range(usencaps):
-        if is_cap_used(p['use_caps'], icap):
-            in_polygon &= is_in_cap(p['x'][icap, :], p['cm'][icap], points)
-    return in_polygon
+    pass
 
 
 def is_in_window(polygons, points, ncaps=0):
@@ -611,20 +476,7 @@ def is_in_window(polygons, points, ncaps=0):
         vector giving the result for each point.  Second, an integer vector
         giving the index of the polygon that contains the point.
     """
-    npoints, ncol = points.shape
-    npoly = len(polygons)
-    in_polygon = np.zeros((npoints, ), dtype=np.int32) - 1
-    curr_polygon = 0
-    while curr_polygon < npoly:
-        indx_not_in = (in_polygon == -1).nonzero()[0]
-        if len(indx_not_in) > 0:
-            indx_in_curr_polygon = is_in_polygon(polygons[curr_polygon],
-                                                 points[indx_not_in],
-                                                 ncaps=ncaps)
-            if indx_in_curr_polygon.any():
-                in_polygon[indx_not_in[indx_in_curr_polygon]] = curr_polygon
-        curr_polygon += 1
-    return (in_polygon >= 0, in_polygon)
+    pass
 
 
 def read_fits_polygons(filename, convert=False):
@@ -647,15 +499,7 @@ def read_fits_polygons(filename, convert=False):
     :class:`~pydl.pydlutils.mangle.FITS_polygon` or :class:`list`
         The data contained in HDU 1 of the FITS file.
     """
-    with fits.open(filename, uint=True) as hdulist:
-        data = hdulist[1].data
-    if convert:
-        poly = PolygonList()
-        for k in range(data.size):
-            poly.append(ManglePolygon(data[k]))
-    else:
-        poly = data.view(FITS_polygon)
-    return poly
+    pass
 
 
 def read_mangle_polygons(filename):
@@ -674,42 +518,7 @@ def read_mangle_polygons(filename):
         :class:`~pydl.pydlutils.mangle.ManglePolygon` objects and
         any metadata.
     """
-    with open(filename, 'r') as ply:
-        # lines = ply.read().split(ply.newlines)
-        lines = ply.readlines()
-    lines = [ln.strip() for ln in lines]
-    try:
-        _ = int(lines[0].strip().split()[0])
-    except ValueError:
-        raise PydlutilsException(("Invalid first line of {0}!  " +
-                                  "Are you sure this is a Mangle " +
-                                  "polygon file?").format(filename))
-    p_lines = [i for i, l in enumerate(lines) if l.startswith('polygon')]
-    header = lines[1:p_lines[0]]
-    poly = PolygonList(header=header)
-    r1 = re.compile(r'polygon\s+(\d+)\s+\(([^)]+)\):')
-    mtypes = {'str': float, 'weight': float, 'pixel': int, 'caps': int}
-    for p in p_lines:
-        m = r1.match(lines[p])
-        g = m.groups()
-        pid = int(g[0])
-        meta = g[1].strip().split(',')
-        m1 = [m.strip().split()[1] for m in meta]
-        m0 = [mtypes[m1[i]](m.strip().split()[0]) for i, m in enumerate(meta)]
-        metad = dict(zip(m1, m0))
-        metad['id'] = pid
-        metad['x'] = list()
-        metad['cm'] = list()
-        for cap in lines[p+1:p+1+metad['caps']]:
-            data = [float(d) for d in re.split(r'\s+', cap.strip())]
-            metad['x'].append(data[0:3])
-            metad['cm'].append(data[-1])
-        metad['x'] = np.array(metad['x'])
-        assert metad['x'].shape == (metad['caps'], 3)
-        metad['cm'] = np.array(metad['cm'])
-        assert metad['cm'].shape == (metad['caps'],)
-        poly.append(ManglePolygon(**metad))
-    return poly
+    pass
 
 
 def set_use_caps(polygon, index_list, add=False, tol=1.0e-10,
@@ -741,30 +550,7 @@ def set_use_caps(polygon, index_list, add=False, tol=1.0e-10,
     :class:`int`
         Value of use_caps.
     """
-    if not add:
-        polygon.use_caps = 0
-    t2 = tol**2
-    for i in index_list:
-        polygon.use_caps |= (1 << index_list[i])
-    if not allow_doubles:
-        #
-        # Check for doubles
-        #
-        for i in range(polygon.ncaps):
-            if is_cap_used(polygon.use_caps, i):
-                for j in range(i+1, polygon.ncaps):
-                    if is_cap_used(polygon.use_caps, j):
-                        if np.sum((polygon.x[i, :] -
-                                   polygon.x[j, :])**2) < t2:
-                            if ((np.absolute(polygon.cm[i] -
-                                             polygon.cm[j]) < tol) or
-                                ((polygon.cm[i] +
-                                  polygon.cm[j]) < tol and not allow_neg_doubles)):
-                                #
-                                # Don't use
-                                #
-                                polygon.use_caps -= 1 << j
-    return polygon.use_caps
+    pass
 
 
 def x_to_angles(points, latitude=False):
@@ -783,16 +569,7 @@ def x_to_angles(points, latitude=False):
     :class:`~numpy.ndarray`
         The corresponding spherical angles.
     """
-    npoints, ncol = points.shape
-    phi = np.degrees(np.arctan2(points[:, 1], points[:, 0]))
-    r = (points**2).sum(1)
-    theta = np.degrees(np.arccos(points[:, 2]/r))
-    if latitude:
-        theta = 90.0 - theta
-    x = np.zeros((npoints, 2), dtype=points.dtype)
-    x[:, 0] = phi
-    x[:, 1] = theta
-    return x
+    pass
 
 
 def _single_polygon(poly):
@@ -818,12 +595,4 @@ def _single_polygon(poly):
     :exc:`ValueError`
         If the conversion is not possible.
     """
-    if isinstance(poly, ManglePolygon):
-        return poly
-    if isinstance(poly, PolygonList) and len(poly) == 1:
-        return poly[0]
-    if isinstance(poly, FITS_polygon) and len(poly) == 1:
-        return ManglePolygon(poly[0])
-    if isinstance(poly, fits.fitsrec.FITS_record):
-        return ManglePolygon(poly)
-    raise ValueError("Can't convert input into a single polygon!")
+    pass

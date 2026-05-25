@@ -53,20 +53,20 @@ class computechi2(object):
         """(:class:`~numpy.ndarray`) The fit parameters, :math:`x`,
         in :math:`A x = b`. This vector has length :math:`M`.
         """
-        return np.dot(self.mmi, np.dot(self.mmatrix.T, self.bvec))
+        pass
 
     @au.lazyproperty
     def chi2(self):
         r"""(:class:`float <numpy.generic>`) The :math:`\chi^2` value of the fit.
         """
-        return np.sum((np.dot(self.mmatrix, self.acoeff) - self.bvec)**2)
+        pass
 
     @au.lazyproperty
     def yfit(self):
         """(:class:`~numpy.ndarray`) The evaluated best-fit at each point.
         This vector has length :math:`N`.
         """
-        return np.dot(self.amatrix, self.acoeff)
+        pass
 
     @au.lazyproperty
     def dof(self):
@@ -74,21 +74,14 @@ class computechi2(object):
         This is the number of values of `bvec` that have `sqivar` > 0 minus
         the number of fit paramaters, which is equal to :math:`M`.
         """
-        return (self.sqivar > 0).sum() - self.nstar
+        pass
 
     @au.lazyproperty
     def covar(self):
         """(:class:`~numpy.ndarray`) The covariance matrix.
         The shape of this matrix is (:math:`M`, :math:`M`).
         """
-        wwt = self.ww.copy()
-        wwt[self.ww > 0] = 1.0/self.ww[self.ww > 0]
-        covar = np.zeros((self.nstar, self.nstar), dtype=self.ww.dtype)
-        for i in range(self.nstar):
-            for j in range(i + 1):
-                covar[i, j] = np.sum(wwt * self.vv[:, i] * self.vv[:, j])
-                covar[j, i] = covar[i, j]
-        return covar
+        pass
 
     @au.lazyproperty
     def var(self):

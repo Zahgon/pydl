@@ -116,24 +116,12 @@ class chunks(object):
 
         .. warning:: This is not (yet) well-defined for the case of only one point.
         """
-        NRA = 6
-        raRangeMin = 361.0
-        raOffset = 0.0
-        EPS = 1.0e-5
-        for j in range(NRA):
-            raMin, raMax = self.getraminmax(ra, 360.0*float(j)/float(NRA))
-            raRange = raMax-raMin
-            if (2.0*(raRange-raRangeMin)/(raRange+raRangeMin) < -EPS and
-                    raMin > minSize and raMax < 360.0 - minSize):
-                raRangeMin = raRange
-                raOffset = 360.0*float(j)/float(NRA)
-        return (raRangeMin, raOffset)
+        pass
 
     def getraminmax(self, ra, raOffset):
         """Utility function used by rarange.
         """
-        currRa = np.fmod(ra + raOffset, 360.0)
-        return (currRa.min(), currRa.max())
+        pass
 
     def cosDecMin(self, i):
         """Frequently used utility function.
@@ -368,7 +356,7 @@ class groups(object):
         """Pythagorean theorem in Euclidean space with arbitrary number
         of dimensions.
         """
-        return np.sqrt(((x1-x2)**2).sum())
+        pass
 
     @staticmethod
     def sphereradec(x1, x2):
@@ -376,7 +364,7 @@ class groups(object):
         longitude-latitude or right ascension-declination form.  Assumes
         everything is already in radians.
         """
-        return gcirc(x1[0], x1[1], x2[0], x2[1], units=0)
+        pass
 
     def __init__(self, coordinates, distance, separation='euclid'):
         """Init creates an object and performs the friends-of-friends

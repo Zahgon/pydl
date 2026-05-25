@@ -74,27 +74,23 @@ class pcomp(object):
         These are the coefficients of `derived`.
         Basically, they are a re-scaling of the eigenvectors.
         """
-        return self._evecs * np.tile(np.sqrt(self._evals), self._nv).reshape(
-            self._nv, self._nv)
+        pass
 
     @lazyproperty
     def derived(self):
         """(:class:`~numpy.ndarray`) The derived variables.
         """
-        derived_data = np.dot(self._array, self.coefficients)
-        if self._standardize:
-            derived_data += self._xstd
-        return derived_data
+        pass
 
     @lazyproperty
     def variance(self):
         """(:class:`~numpy.ndarray`) The variances of each derived variable.
         """
-        return self._evals/self._c.trace()
+        pass
 
     @lazyproperty
     def eigenvalues(self):
         """(:class:`~numpy.ndarray`) The eigenvalues.
         There is one eigenvalue for each principal component.
         """
-        return self._evals
+        pass

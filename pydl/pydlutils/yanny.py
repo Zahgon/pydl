@@ -419,43 +419,7 @@ class yanny(OrderedDict):
         :class:`str`
             The type of the variable.
         """
-        if structure not in self:
-            return None
-        if variable not in self.columns(structure):
-            return None
-        #
-        # Added code to cache values to speed up parsing large files.
-        # 2009.05.11 / Demitri Muna, NYU
-        # Find (or create) the cache for this structure.
-        #
-        try:
-            cache = self._struct_type_caches[structure]
-        except KeyError:
-            self._struct_type_caches[structure] = dict()
-            # cache for one struct type
-            cache = self._struct_type_caches[structure]
-        #
-        # Lookup (or create) the value for this variable
-        #
-        try:
-            var_type = cache[variable]
-        except KeyError:
-            defl = [x for x in self._symbols['struct']
-                    if x.find(structure.lower()) > 0]
-            defu = [x for x in self._symbols['struct']
-                    if x.find(structure.upper()) > 0]
-            if len(defl) != 1 and len(defu) != 1:
-                return None
-            elif len(defl) == 1:
-                definition = defl
-            else:
-                definition = defu
-            typere = re.compile(
-                r'(\S+)\s+{0}([\[<].*[\]>]|);'.format(variable))
-            (typ, array) = typere.search(definition[0]).groups()
-            var_type = typ + array.replace('<', '[').replace('>', ']')
-            cache[variable] = var_type
-        return var_type
+        pass
 
     def basetype(self, structure, variable):
         """Returns the bare type of a variable, stripping off any array
@@ -760,11 +724,7 @@ class yanny(OrderedDict):
         :class:`list`
             A row from `table`.
         """
-        datarow = list()
-        if table in self and index >= 0 and index < self.size(table):
-            for c in self.columns(table):
-                datarow.append(self[table][c][index])
-        return datarow
+        pass
 
     def list_of_dicts(self, table):
         """Construct a list of dictionaries.
@@ -788,18 +748,7 @@ class yanny(OrderedDict):
         :class:`list`
             A list containing the rows of `table` converted to :class:`dict`.
         """
-        return_list = list()
-        d = dict()
-        # I'm assuming these are in order...
-        struct_fields = self.columns(table)
-        for i in range(self.size(table)):
-            one_row = self.row(table, i)  # one row as a list
-            j = 0
-            for key in struct_fields:
-                d[key] = one_row[j]
-                j = j + 1
-            return_list.append(dict(d))  # append a new dict (copy of d)
-        return return_list
+        pass
 
     def new_dict_from_pairs(self):
         """Returns a new dictionary of keyword/value pairs.
